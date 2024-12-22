@@ -122,6 +122,27 @@ public class ChiMal_GwaJe extends JFrame {
 					} else if (gradesArray[i].equals("A0")) {
 						hak1 += 4.0;
 
+					} else if (gradesArray[i].equals("B+")) {
+						hak1 += 3.5;
+
+					} else if (gradesArray[i].equals("B")) {
+						hak1 += 3.0;
+
+					} else if (gradesArray[i].equals("C+")) {
+						hak1 += 2.5;
+
+					} else if (gradesArray[i].equals("C")) {
+						hak1 += 2.0;
+
+					} else if (gradesArray[i].equals("D+")) {
+						hak1 += 1.5;
+
+					} else if (gradesArray[i].equals("D")) {
+						hak1 += 1.0;
+
+					} else if (gradesArray[i].equals("F")) {
+						hak1 += 0;
+
 					}
 
 					System.out.println(hak1);
