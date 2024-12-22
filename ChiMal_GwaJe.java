@@ -1,4 +1,4 @@
-a;
+package vaa;
 
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
@@ -111,16 +111,25 @@ public class ChiMal_GwaJe extends JFrame {
 		ActionListener le = e -> {
 
 			if (e.getSource() == calculateButton) {
-				String hak;
+				double hak1 = 0; //학점을 담을 변수
+				String hak2;
 				String[] gradesArray = subjectMap.values().toArray(new String[0]); // value값을 배열에 넣어줌
 
 				for (int i = 0; i < gradesArray.length; i++) {
+					
+					if ( gradesArray[i].equals("A+")) {
+						hak1 += 4.5;
+					} else if (gradesArray[i].equals("A0")) {
+						hak1 += 4.0;
 
+					}
+
+					System.out.println(hak1);
+
+					/*
+					 * for (String grade : gradesArray) { System.out.println(grade); }
+					 */
 				}
-
-				/*
-				 * for (String grade : gradesArray) { System.out.println(grade); }
-				 */
 			}
 
 		};
