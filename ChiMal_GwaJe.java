@@ -1,8 +1,10 @@
 package vaa;
 
 import java.io.BufferedWriter;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
 import java.io.FileWriter;
@@ -33,6 +35,7 @@ public class ChiMal_GwaJe extends JFrame {
 	JTable table;
 	JScrollPane tableScroll;
 	int count; // 입력 될때 증가하는 횟수
+	double hak1;
 	String outputFile = "C:/Users/s9222/OneDrive/바탕 화면/yourScore.csv";
 
 	HashMap<String, String> subjectMap = new HashMap<>();
@@ -110,25 +113,24 @@ public class ChiMal_GwaJe extends JFrame {
 		scoreField = new JTextField(10);
 		calculateButton = new JButton("계산");
 		result = new JButton("결과 출력");
+
 		
-		try (BufferedWriter br = new BufferedWriter(new FileWriter(outputFile))) {
-			
-			
-			
-		} catch(IOException e) {
-			e.printStackTrace();
-		}
-		
-		
-		
-		
-		
-		ActionListener le2 = e-> {
-			if ( e.getSource() == result) {
+		ActionListener le2 = e1 -> {
+			if (e1.getSource() == result) {
 				JOptionPane.showMessageDialog(this, "학점 점수가 출력 되었습니다.", "출력 완료", JOptionPane.WARNING_MESSAGE);
+				
+				try (BufferedWriter br = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputFile), "UTP-8"))) { //성적을 출력시키는 입출력
+					
+					br.write("당신의 학점은 : " + (double) hak1 + "점 입니다.");
+					
+
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+
+				
 			}
-			
-			
+
 		};
 
 		centerPanel.add(scoreLabel);
@@ -138,35 +140,35 @@ public class ChiMal_GwaJe extends JFrame {
 		ActionListener le1 = e -> {
 
 			if (e.getSource() == calculateButton) {
-				double hak1 = 0; //학점을 담을 변수
+				hak1 = 0; // 학점을 담을 변수
 				String hak2;
 				String[] gradesArray = subjectMap.values().toArray(new String[0]); // value값을 배열에 넣어줌
 
 				for (int i = 0; i < gradesArray.length; i++) {
-					
-					if ( gradesArray[i].equals("A+")) {
-								hak1 += 4.5;
+
+					if (gradesArray[i].equals("A+")) {
+						hak1 += 4.5;
 					} else if (gradesArray[i].equals("A0")) {
 						hak1 += 4.0;
-						
+
 					} else if (gradesArray[i].equals("A-")) {
-							hak1 += 3.7;
+						hak1 += 3.7;
 
 					} else if (gradesArray[i].equals("B+")) {
 						hak1 += 3.5;
 
 					} else if (gradesArray[i].equals("B0")) {
 						hak1 += 3.0;
-						
+
 					} else if (gradesArray[i].equals("B-")) {
-							hak1 += 3.3;
+						hak1 += 3.3;
 
 					} else if (gradesArray[i].equals("C+")) {
 						hak1 += 2.5;
 
 					} else if (gradesArray[i].equals("C0")) {
 						hak1 += 2.0;
-						
+
 					} else if (gradesArray[i].equals("C-")) {
 						hak1 += 1.7;
 
@@ -187,20 +189,21 @@ public class ChiMal_GwaJe extends JFrame {
 					 * for (String grade : gradesArray) { System.out.println(grade); }
 					 */
 				}
-				
+
 				hak1 /= count;
 				double count2;
-				
-				//JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double)hak1 + "점 입니다.", "계산 완료", JOptionPane.WARNING_MESSAGE);
-				
-				if ( (double)hak1 > 4) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double)hak1 + "점 입니다.", "축하합니다", JOptionPane.WARNING_MESSAGE);
-				} else if ( (double)hak1 > 3) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double)hak1 + "점 입니다.", "계산 완료", JOptionPane.WARNING_MESSAGE);	
-			   }  else if ( (double)hak1 > 2) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double)hak1 + "점 입니다.", "아..분발하셔야 해요..", JOptionPane.WARNING_MESSAGE);	
 
-			   }
+				if ((double) hak1 > 4) {
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "축하합니다",
+							JOptionPane.WARNING_MESSAGE);
+				} else if ((double) hak1 > 3) {
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "계산 완료",
+							JOptionPane.WARNING_MESSAGE);
+				} else if ((double) hak1 > 2) {
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "아..분발하셔야 해요..",
+							JOptionPane.WARNING_MESSAGE);
+
+				}
 			}
 		};
 
@@ -211,8 +214,6 @@ public class ChiMal_GwaJe extends JFrame {
 		centerPanel.add(result);
 
 		add(centerPanel, BorderLayout.CENTER);
-		
-		
 
 	}
 
@@ -235,7 +236,7 @@ public class ChiMal_GwaJe extends JFrame {
 	}
 
 	boolean isValidGrade(String grade) {
-		return grade.matches("AA\\+|A0|A-|B\\+|B0|B-|C\\+|C0|C-|C|D\\+|D0|D-|D|F\\+|F");
+		return grade.matches("A\\+|A0|A-|B\\+|B0|B-|C\\+|C0|C-|C|D\\+|D0|D-|D|F\\+|F");
 
 	}
 
