@@ -1,6 +1,7 @@
 package vaa;
 
 import java.awt.BorderLayout;
+import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,10 +20,11 @@ public class ChiMal_GwaJe extends JFrame {
     JPanel northPanel, centerPanel, southPanel;
     JLabel subjectLabel, scoreLabel;
     JTextField subjectField, scoreField;
-    JButton addButton, deleteButton;
+    JButton addButton, deleteButton, calculateButton;
     DefaultTableModel tableModel;
     JTable table;
     JScrollPane tableScroll;
+    int count; //입력 될때 증가하는 횟수
 
     HashMap<String, String> subjectMap = new HashMap<>();
 
@@ -32,15 +34,16 @@ public class ChiMal_GwaJe extends JFrame {
 
         setLayout(new BorderLayout());
 
-        setupNorthPanel();
-        setupCenterPanel();
-        setupSouthPanel();
+        NorthPanel();
+        CenterPanel();
+        SouthPanel();
+        
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
     }
 
-    void setupNorthPanel() {
+    void NorthPanel() {
 
         northPanel = new JPanel();
 
@@ -112,22 +115,36 @@ public class ChiMal_GwaJe extends JFrame {
         add(northPanel, BorderLayout.NORTH);
     }
 
-    void setupCenterPanel() {
+    void CenterPanel() {
         centerPanel = new JPanel();
         scoreLabel = new JLabel("학점: ");
         scoreField = new JTextField(10);
+        calculateButton = new JButton("계산");
 
         centerPanel.add(scoreLabel);
         centerPanel.add(scoreField);
+        System.out.println(); 
+        
+        ActionListener le = e -> {
+        	if ( e.getSource() == calculateButton) {
+        		
+        	}
+        };
+        
+        calculateButton.addActionListener(le);
+        
+        
+        centerPanel.add(calculateButton);
         add(centerPanel, BorderLayout.CENTER);
     }
 
-    void setupSouthPanel() {
+    void SouthPanel() {
         southPanel = new JPanel(new BorderLayout());
 
         tableModel = new DefaultTableModel(new String[] { "과목 이름", "학점" }, 0);
         table = new JTable(tableModel);
         tableScroll = new JScrollPane(table);
+        
 
         southPanel.add(tableScroll);
         add(southPanel, BorderLayout.SOUTH);
