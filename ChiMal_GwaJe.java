@@ -7,114 +7,129 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Collection;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class ChiMal_GwaJe extends JFrame {
 
-	JPanel northPanel, centerPanel, southPanel;
-	JLabel subjectLabel, scoreLabel;
-	JTextField subjectField, scoreField;
-	JButton addButton, deleteButton, calculateButton, result;
-	DefaultTableModel tableModel;
-	JTable table;
-	JScrollPane tableScroll;
-	double hak1; // 학점 연산하는 변수
-	String subject;
-	String grade;
-	String outputFile = "C:/Users/s9222/OneDrive/바탕 화면/yourScore.csv";
+    JPanel northPanel, centerPanel, southPanel;
+    JLabel subjectLabel, scoreLabel;
+    JTextField subjectField, scoreField;
+    JButton addButton, deleteButton, calculateButton, result, historyButton;
+    DefaultTableModel tableModel;
+    JTable table;
+    JScrollPane tableScroll;
+    double hak1; // 학점 연산하는 변수
+    String subject;
+    String grade;
+    String outputFile = "C:/Users/s9222/OneDrive/바탕 화면/yourScore.csv";
 
-	HashMap<String, String> subjectMap = new HashMap<>();
+    HashMap<String, String> subjectMap = new HashMap<>();
+    List<String> history = new ArrayList<>();
 
-	ChiMal_GwaJe() {
-		setTitle("기말 과제 (학점 계산기)");
-		setSize(400, 540);
+    ChiMal_GwaJe() {
+        setTitle("기말 과제 (학점 계산기)");
+        setSize(450, 600);
 
-		setLayout(new BorderLayout());
+        setLayout(new BorderLayout());
 
-		NorthPanel();
-		CenterPanel();
-		SouthPanel();
+        NorthPanel();
+        CenterPanel();
+        SouthPanel();
 
-		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		setVisible(true);
-	}
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
 
-	void NorthPanel() {
+    void NorthPanel() {
 
-		northPanel = new JPanel();
+        northPanel = new JPanel();
 
-		subjectLabel = new JLabel("과목 이름: ");
-		subjectField = new JTextField(10);
-		addButton = new JButton("추가");
-		deleteButton = new JButton("삭제");
+        subjectLabel = new JLabel("과목 이름: ");
+        subjectField = new JTextField(10);
+        scoreField = new JTextField(10);
+        addButton = new JButton("추가");
+        deleteButton = new JButton("삭제");
+        historyButton = new JButton("학점 기록");
 
-		addButton.addActionListener(e -> {
-			subject = subjectField.getText().trim();
-			grade = scoreField.getText().trim().toUpperCase();
+        addButton.addActionListener(ea -> {
+            subject = subjectField.getText().trim();
+            grade = scoreField.getText().trim().toUpperCase();
 
-			if (subject.isEmpty() || grade.isEmpty()) {
-				JOptionPane.showMessageDialog(this, "과목 이름과 학점을 모두 입력해주십시오.", "오류", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
+            if (subject.isEmpty() || grade.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "과목 이름과 학점을 모두 입력해주십시오.", "오류", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
-			if (!isValidGrade(grade)) {
-				JOptionPane.showMessageDialog(this, "본인이 받은 학점을 입력하십시오.", "오류", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
+            if (!isValidGrade(grade)) {
+                JOptionPane.showMessageDialog(this, "본인이 받은 학점을 입력하십시오.", "오류", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
-			if (!subjectMap.containsKey(subject)) {
-				subjectMap.put(subject, grade);
-				updateTable();
-				subjectField.setText("");
-				scoreField.setText("");
-			} else {
-				JOptionPane.showMessageDialog(this, "이미 추가된 과목입니다.", "오류", JOptionPane.WARNING_MESSAGE);
-			}
-		});
+            if (!subjectMap.containsKey(subject)) {
+                subjectMap.put(subject, grade);
+                history.add("Added: " + subject + " - " + grade);
+                updateTable();
+                subjectField.setText("");
+                scoreField.setText("");
+            } else {
+                JOptionPane.showMessageDialog(this, "이미 추가된 과목입니다.", "오류", JOptionPane.WARNING_MESSAGE);
+            }
+        });
 
-		deleteButton.addActionListener(e -> {
-			String subject = subjectField.getText().trim();
-			if (subject.isEmpty() || !subjectMap.containsKey(subject)) {
-				JOptionPane.showMessageDialog(this, "삭제할 과목 이름을 입력해주십시오.", "오류", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
-			subjectMap.remove(subject);
-			updateTable();
-			subjectField.setText("");
-		});
+        deleteButton.addActionListener(e -> {
+            String subject = subjectField.getText().trim();
+            if (subject.isEmpty() || !subjectMap.containsKey(subject)) {
+                JOptionPane.showMessageDialog(this, "삭제할 과목 이름을 입력해주십시오.", "오류", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            subjectMap.remove(subject);
+            history.add("Deleted: " + subject); 
+            updateTable();
+            subjectField.setText("");
+        });
 
-		northPanel.add(subjectLabel);
-		northPanel.add(subjectField);
-		northPanel.add(addButton);
-		northPanel.add(deleteButton);
+        historyButton.addActionListener(e -> {
+            StringBuilder log = new StringBuilder("작업 내역:\n");
+            for (String record : history) {
+                log.append(record).append("\n");
+            }
+            JOptionPane.showMessageDialog(this, log.toString(), "학점 기록", JOptionPane.INFORMATION_MESSAGE);
+        });
 
-		add(northPanel, BorderLayout.NORTH);
-	}
+        northPanel.add(subjectLabel);
+        northPanel.add(subjectField);
+        northPanel.add(scoreField);
+        northPanel.add(addButton);
+        northPanel.add(deleteButton);
+        northPanel.add(historyButton); // 히스토리 보기 버튼 추가
 
-	void CenterPanel() {
-		centerPanel = new JPanel();
-		scoreLabel = new JLabel("학점: ");
-		scoreField = new JTextField(10);
-		calculateButton = new JButton("계산");
-		result = new JButton("결과 출력");
+        add(northPanel, BorderLayout.NORTH);
+    }
 
-		ActionListener le2 = e1 -> {
+    void CenterPanel() {
+        centerPanel = new JPanel();
+        scoreLabel = new JLabel("학점: ");
+        calculateButton = new JButton("계산");
+        result = new JButton("결과 출력");
+
+        centerPanel.add(scoreLabel);
+        centerPanel.add(scoreField);
+        centerPanel.add(calculateButton);
+        centerPanel.add(result);
+        
+        ActionListener le2 = e1 -> {
 			if (e1.getSource() == result) {
 
 				if (!subjectMap.isEmpty()) {
@@ -136,12 +151,8 @@ public class ChiMal_GwaJe extends JFrame {
 			}
 
 		};
-
-		centerPanel.add(scoreLabel);
-		centerPanel.add(scoreField);
-		System.out.println();
-
-		ActionListener le1 = e -> {
+        
+        ActionListener le1 = e -> {
 
 			if (e.getSource() == calculateButton) {
 
@@ -218,37 +229,34 @@ public class ChiMal_GwaJe extends JFrame {
 		calculateButton.addActionListener(le1); // 계산 버튼을 누르면 연산시작
 		result.addActionListener(le2);
 
-		centerPanel.add(calculateButton);
-		centerPanel.add(result);
+        add(centerPanel, BorderLayout.CENTER);
+    }
 
-		add(centerPanel, BorderLayout.CENTER);
+    void SouthPanel() {
+        southPanel = new JPanel(new BorderLayout());
 
-	}
+        tableModel = new DefaultTableModel(new String[] { "과목 이름", "학점" }, 0);
+        table = new JTable(tableModel);
+        tableScroll = new JScrollPane(table);
 
-	void SouthPanel() {
-		southPanel = new JPanel(new BorderLayout());
+        southPanel.add(tableScroll);
+        add(southPanel, BorderLayout.SOUTH);
+    }
 
-		tableModel = new DefaultTableModel(new String[] { "과목 이름", "학점" }, 0);
-		table = new JTable(tableModel);
-		tableScroll = new JScrollPane(table);
+    void updateTable() {
+        tableModel.setRowCount(0);
+        for (Map.Entry<String, String> entry : subjectMap.entrySet()) {
+            tableModel.addRow(new Object[] { entry.getKey(), entry.getValue() });
+        }
+    }
 
-		southPanel.add(tableScroll);
-		add(southPanel, BorderLayout.SOUTH);
-	}
+    boolean isValidGrade(String grade) {
+        return grade.matches("A\\+|A0|A-|B\\+|B0|B-|C\\+|C0|C-|D\\+|D|D-|F");
+    }
 
-	void updateTable() {
-		tableModel.setRowCount(0);
-		for (Map.Entry<String, String> entry : subjectMap.entrySet()) {
-			tableModel.addRow(new Object[] { entry.getKey(), entry.getValue() });
-		}
-	}
-
-	boolean isValidGrade(String grade) {
-		return grade.matches("A\\+|A0|A-|B\\+|B0|B-|C\\+|C0|C-|C|D\\+|D0|D-|D|F\\+|F");
-
-	}
-
-	public static void main(String[] args) {
-		new ChiMal_GwaJe();
-	}
+    public static void main(String[] args) {
+        new ChiMal_GwaJe();
+    }
 }
+
+
