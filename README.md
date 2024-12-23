@@ -114,8 +114,11 @@ deleteButton.addActionListener(e -> {
 마지막으로 판넬에 부착시키고 볼더레이아웃 북쪽으로 고정.
 
 나머지 2개의 방향 메서드들도 이런식으로 구현가능.
+이제..
+# 다이어그램으로 설명을 해보겠음.
 
-나머지는 다이어그램으로 설명을 해보겠음.
+![image](https://github.com/user-attachments/assets/8400c08d-0ce7-4767-a918-49c0b9f0f7b8)
+
 
 
 
