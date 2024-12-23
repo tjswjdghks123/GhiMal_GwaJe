@@ -115,9 +115,10 @@ deleteButton.addActionListener(e -> {
 
 나머지 2개의 방향 메서드들도 이런식으로 구현가능.
 이제..
-# 다이어그램으로 설명을 해보겠음.
+# 다이어그램 수행 절차.
 
-![image](https://github.com/user-attachments/assets/8400c08d-0ce7-4767-a918-49c0b9f0f7b8)
+![image](https://github.com/user-attachments/assets/ad5ab915-7674-4e9f-8db3-b66cffc75785)
+
 
 
 
