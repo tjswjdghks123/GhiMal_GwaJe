@@ -34,8 +34,9 @@ public class ChiMal_GwaJe extends JFrame {
 	DefaultTableModel tableModel;
 	JTable table;
 	JScrollPane tableScroll;
-	int count; // 입력 될때 증가하는 횟수
-	double hak1;
+	double hak1; // 학점 연산하는 변수
+	String subject;
+	String grade;
 	String outputFile = "C:/Users/s9222/OneDrive/바탕 화면/yourScore.csv";
 
 	HashMap<String, String> subjectMap = new HashMap<>();
@@ -64,9 +65,8 @@ public class ChiMal_GwaJe extends JFrame {
 		deleteButton = new JButton("삭제");
 
 		addButton.addActionListener(e -> {
-			String subject = subjectField.getText().trim();
-			String grade = scoreField.getText().trim().toUpperCase();
-			count++;
+			subject = subjectField.getText().trim();
+			grade = scoreField.getText().trim().toUpperCase();
 
 			if (subject.isEmpty() || grade.isEmpty()) {
 				JOptionPane.showMessageDialog(this, "과목 이름과 학점을 모두 입력해주십시오.", "오류", JOptionPane.WARNING_MESSAGE);
@@ -114,21 +114,25 @@ public class ChiMal_GwaJe extends JFrame {
 		calculateButton = new JButton("계산");
 		result = new JButton("결과 출력");
 
-		
 		ActionListener le2 = e1 -> {
 			if (e1.getSource() == result) {
-				JOptionPane.showMessageDialog(this, "학점 점수가 출력 되었습니다.", "출력 완료", JOptionPane.WARNING_MESSAGE);
-				
-				try (BufferedWriter br = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(outputFile), "UTP-8"))) { //성적을 출력시키는 입출력
-					
-					br.write("당신의 학점은 : " + (double) hak1 + "점 입니다.");
-					
 
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
+				if (!subjectMap.isEmpty()) {
 
-				
+					JOptionPane.showMessageDialog(this, "학점 점수가 출력 되었습니다.", "출력 완료", JOptionPane.WARNING_MESSAGE);
+
+					try (BufferedWriter br = new BufferedWriter(
+							new OutputStreamWriter(new FileOutputStream(outputFile), "UTF-8"))) { // 성적을 출력시키는 입출력
+
+						br.write("당신의 학점은 : " + String.format("%.1f", hak1) + "점 입니다.");
+
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+
+				} else
+					JOptionPane.showMessageDialog(this, "출력할 항목이 없습니다.", "출력 오류", JOptionPane.WARNING_MESSAGE);
+
 			}
 
 		};
@@ -140,9 +144,15 @@ public class ChiMal_GwaJe extends JFrame {
 		ActionListener le1 = e -> {
 
 			if (e.getSource() == calculateButton) {
+
 				hak1 = 0; // 학점을 담을 변수
 				String hak2;
 				String[] gradesArray = subjectMap.values().toArray(new String[0]); // value값을 배열에 넣어줌
+
+				if (subjectMap.isEmpty()) {
+					JOptionPane.showMessageDialog(this, "계산할 과목과 학점이 없습니다.", "계산 오류", JOptionPane.WARNING_MESSAGE);
+					return;
+				}
 
 				for (int i = 0; i < gradesArray.length; i++) {
 
@@ -185,26 +195,24 @@ public class ChiMal_GwaJe extends JFrame {
 						hak1 += 0;
 
 					}
-					/*
-					 * for (String grade : gradesArray) { System.out.println(grade); }
-					 */
-				}
 
-				hak1 /= count;
-				double count2;
+				}
+				hak1 /= subjectMap.size();
 
 				if ((double) hak1 > 4) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "축하합니다",
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + String.format("%.1f", hak1) + "점 입니다.", "축하합니다",
 							JOptionPane.WARNING_MESSAGE);
 				} else if ((double) hak1 > 3) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "계산 완료",
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + String.format("%.1f", hak1) + "점 입니다.", "계산 완료",
 							JOptionPane.WARNING_MESSAGE);
 				} else if ((double) hak1 > 2) {
-					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + (double) hak1 + "점 입니다.", "아..분발하셔야 해요..",
-							JOptionPane.WARNING_MESSAGE);
+					JOptionPane.showMessageDialog(this, "당신의 학점은 : " + String.format("%.1f", hak1) + "점 입니다.",
+							"아..분발하셔야 해요..", JOptionPane.WARNING_MESSAGE);
 
 				}
+
 			}
+
 		};
 
 		calculateButton.addActionListener(le1); // 계산 버튼을 누르면 연산시작
