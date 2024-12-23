@@ -121,7 +121,10 @@ deleteButton.addActionListener(e -> {
 
 # 클래스 다이어그램
 
-  ![image(https://app.diagrams.net/#Htjswjdghks123%2FGhiMal_GwaJe%2Fmain%2F%EA%B8%B0%EB%A7%90%EA%B3%BC%EC%A0%9C%20%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8.drawio#%7B%22pageId%22%3A%22C5RBs43oDa-KdzZeNtuy%22%7D)
+![image](https://github.com/user-attachments/assets/66477186-a74f-4fda-88f4-b41a40790e3e)
+
+* 주소를 따로 명시
+  https://app.diagrams.net/#Htjswjdghks123%2FGhiMal_GwaJe%2Fmain%2F%EA%B8%B0%EB%A7%90%EA%B3%BC%EC%A0%9C%20%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8.drawio#%7B%22pageId%22%3A%22C5RBs43oDa-KdzZeNtuy%22%7D
 
 
 
