@@ -6,23 +6,44 @@
    [참고자료](https://www.yes24.com/Product/Goods/95717011)
   [참고사이트](https://chatgpt.com/)
   그 외 다양한 블로그들
-
-# 목적
+## 1. 개요
+   * 학점 계산기
+   
+# 1.1 목적
    * 학생들의 학점을 쉽게 계산하고 이용하기 위해 고안
-# 대상
+
+# 1.2 대상
    * 학점을 관리하고 계산하고 싶은 학생들을 위해
  
-# 중요성
+# 2.1 중요성
    * 자신들의 수강했던 과목과 학점을 확인함으로 효율적인 관리가 가능
  
-# 필요성
+# 2.2 필요성
    * 산수로 계산하는 방식에서 벗어날 수 있음
    * 파일을 추출가능해 저장이 가능해 편리
    * 
-# 학점 계산기를 만들기 위한 구상
+
+## 3. 다이어그램 수행 절차
+
+# 3.1 다이어그램
+![image](https://github.com/user-attachments/assets/ad5ab915-7674-4e9f-8db3-b66cffc75785)
+
+# 3.2 클래스 다이어그램
+
+![image](https://github.com/user-attachments/assets/66477186-a74f-4fda-88f4-b41a40790e3e)
+
+* 주소를 따로 명시
+  https://app.diagrams.net/#Htjswjdghks123%2FGhiMal_GwaJe%2Fmain%2F%EA%B8%B0%EB%A7%90%EA%B3%BC%EC%A0%9C%20%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8.drawio#%7B%22pageId%22%3A%22C5RBs43oDa-KdzZeNtuy%22%7D
+
+## 3.3 절차 설명
+    * 코드 설명에 앞서 구상을 통해 형태감을 조성하는 과정이 필요하다고 생각
+
+# 3.4 학점 계산기를 만들기 위한 구상
     * 어떤 식으로 구현을 해야하나?
     * 컬렉션 프레임 워크를 2개 입출력 처리를 1개를 사용하여 구현.
     * 테이블과 알림메세지를 사용하는 것을 목표로
+    
+# 3.5 기능 구현 고크 설명 
 
 ```java
 ChiMal_GwaJe() {
@@ -115,18 +136,6 @@ deleteButton.addActionListener(e -> {
 
 나머지 2개의 방향 메서드들도 이런식으로 구현가능.
 이제..
-# 다이어그램 수행 절차.
-
-![image](https://github.com/user-attachments/assets/ad5ab915-7674-4e9f-8db3-b66cffc75785)
-
-# 클래스 다이어그램
-
-![image](https://github.com/user-attachments/assets/66477186-a74f-4fda-88f4-b41a40790e3e)
-
-* 주소를 따로 명시
-  https://app.diagrams.net/#Htjswjdghks123%2FGhiMal_GwaJe%2Fmain%2F%EA%B8%B0%EB%A7%90%EA%B3%BC%EC%A0%9C%20%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8.drawio#%7B%22pageId%22%3A%22C5RBs43oDa-KdzZeNtuy%22%7D
-
-
 
 
 
